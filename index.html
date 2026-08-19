@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Chess</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── MENU SCREEN ── -->
+  <div id="menu-screen" class="screen active">
+    <div class="menu-container">
+      <h1 class="game-title">♟ 3D Chess</h1>
+      <p class="subtitle">Choose your game mode</p>
+      <div class="mode-cards">
+        <div class="mode-card" id="btn-two-player">
+          <div class="mode-icon">👥</div>
+          <h2>Two Players</h2>
+          <p>Play against a friend on the same screen</p>
+        </div>
+        <div class="mode-card" id="btn-vs-robot">
+          <div class="mode-icon">🤖</div>
+          <h2>vs Robot</h2>
+          <p>Challenge the AI at your chosen difficulty</p>
+        </div>
+      </div>
+
+      <!-- difficulty selector (shown only for robot mode) -->
+      <div id="difficulty-panel" class="hidden">
+        <h3>Select Difficulty</h3>
+        <div class="difficulty-btns">
+          <button class="diff-btn active" data-depth="1">Easy</button>
+          <button class="diff-btn" data-depth="2">Medium</button>
+          <button class="diff-btn" data-depth="3">Hard</button>
+        </div>
+        <div class="color-choice">
+          <h3>Play as</h3>
+          <div class="color-btns">
+            <button class="color-btn active" data-color="white">♔ White</button>
+            <button class="color-btn" data-color="black">♚ Black</button>
+          </div>
+        </div>
+        <button id="btn-start-robot" class="start-btn">Start Game</button>
+      </div>
+
+      <button id="btn-start-two" class="start-btn hidden">Start Game</button>
+    </div>
+  </div>
+
+  <!-- ── GAME SCREEN ── -->
+  <div id="game-screen" class="screen">
+    <!-- 3-D canvas -->
+    <canvas id="chess-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="hud-left">
+        <button id="btn-menu" class="hud-btn">☰ Menu</button>
+        <button id="btn-reset" class="hud-btn">↺ Reset</button>
+        <button id="btn-undo" class="hud-btn">⟵ Undo</button>
+      </div>
+      <div id="hud-center">
+        <div id="turn-indicator">
+          <span id="turn-color-dot" class="dot white-dot"></span>
+          <span id="turn-text">White's Turn</span>
+        </div>
+        <div id="status-text"></div>
+      </div>
+      <div id="hud-right">
+        <div id="captured-white" class="captured-row" title="Captured by White"></div>
+        <div id="captured-black" class="captured-row" title="Captured by Black"></div>
+      </div>
+    </div>
+
+    <!-- camera controls hint -->
+    <div id="cam-hint">🖱 Left-drag: rotate &nbsp;|&nbsp; Scroll: zoom &nbsp;|&nbsp; Right-drag: pan</div>
+
+    <!-- move history panel -->
+    <div id="history-panel">
+      <div id="history-header">Move History</div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ── GAME OVER OVERLAY ── -->
+  <div id="gameover-overlay" class="hidden">
+    <div class="gameover-box">
+      <div id="gameover-icon">♟</div>
+      <h2 id="gameover-title">Game Over</h2>
+      <p id="gameover-msg"></p>
+      <div class="gameover-btns">
+        <button id="btn-play-again" class="start-btn">Play Again</button>
+        <button id="btn-goto-menu" class="start-btn secondary">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROMOTION DIALOG ── -->
+  <div id="promotion-dialog" class="hidden">
+    <div class="promo-box">
+      <h3>Promote Pawn</h3>
+      <div id="promo-pieces"></div>
+    </div>
+  </div>
+
+  <!-- Three.js from CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

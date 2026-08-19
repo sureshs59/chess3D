@@ -1,0 +1,21 @@
+{
+  "name": "chess-3d",
+  "version": "1.0.0",
+  "description": "3D Chess Game with Two Player and Player vs Robot modes",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "dev": "npx vite --port 3000"
+  },
+  "dependencies": {
+    "three": "^0.165.0",
+    "gsap": "^3.12.5"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0",
+    "serve": "^14.2.3"
+  },
+  "keywords": ["chess", "3d", "threejs", "game"],
+  "author": "",
+  "license": "MIT"
+}
